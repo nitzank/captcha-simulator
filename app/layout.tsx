@@ -1,27 +1,28 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import { Alegreya, Azeret_Mono } from 'next/font/google';
+import './globals.css';
+
+// The examiner speaks in one typeface, the person who made it in the other.
+const machine = Azeret_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-machine' });
+const human = Alegreya({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-human' });
+
+const title = 'CAPTCHA Frontier';
+const description = 'Five questions to check that you’re human. About two minutes.';
 
 export const metadata: Metadata = {
-  title: "CAPTCHA Simulator",
-  description: "Interactive reCAPTCHA-style image challenge simulator with edit mode",
+  metadataBase: new URL('https://captcha-simulator.vercel.app'),
+  title,
+  description,
+  openGraph: { title, description, url: '/', siteName: title, type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: '#DCE8E0' };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={`${machine.variable} ${human.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
