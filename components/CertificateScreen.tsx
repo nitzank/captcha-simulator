@@ -97,6 +97,9 @@ export function CertificateScreen({ answers, onRestart }: { answers: Answer[]; o
         <p>
           Nitzan Klamer
           <br />
+          {/* A new tab, because leaving this page loses the certificate. */}
+          <a href="/about" target="_blank">How this got made</a>
+          <br />
           <a href="https://nitzanklamer.com">See more of my work</a>
         </p>
         <details className="credits">

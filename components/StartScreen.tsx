@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { startLayers } from '@/lib/lace';
 import { Check } from './Check';
@@ -34,6 +35,7 @@ export function StartScreen({ phone, onStart }: { phone: boolean | null; onStart
         </p>
       </div>
       <h1>CAPTCHA Frontier</h1>
+      <Link href="/about" className="start-about">About</Link>
     </main>
   );
 }

@@ -15,6 +15,7 @@ It needs no keys, and nothing a visitor does leaves their device.
 
 ## Where things are
 
+- `app/about/page.tsx`: the story behind it
 - `lib/rounds.ts`: every question, picture description and reply
 - `lib/certificate.ts`: the certificate's words, and how answers shape its pattern
 - `lib/lace.ts`: the woven pattern

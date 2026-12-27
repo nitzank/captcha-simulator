@@ -157,6 +157,17 @@ h1:focus {
   font-weight: 500;
 }
 
+.start-about {
+  position: absolute;
+  right: 32px;
+  bottom: 22px;
+  padding: 12px 8px;
+  background: var(--paper);
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
 /* Rounds. The grid gives way on short screens so the button stays in reach. */
 
 .stage {
@@ -532,7 +543,145 @@ h1:focus {
   break-inside: avoid;
 }
 
+/* About */
+
+.about {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 40px 96px;
+  font-family: var(--human);
+  font-size: 25px;
+  line-height: 1.45;
+}
+
+.about-home,
+.note,
+.slide span,
+.strangers span,
+.about .tile-truth,
+.about .again {
+  font-family: var(--machine);
+}
+
+.about-home {
+  display: inline-block;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.about h1 {
+  margin-bottom: 36px;
+  font-size: clamp(56px, 6.4vw, 84px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.about section p {
+  max-width: 620px;
+  text-wrap: pretty;
+}
+
+.about section + section {
+  margin-top: 128px;
+}
+
+.about-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(40px, 5vw, 72px);
+  align-items: start;
+  margin-top: 56px;
+}
+
+.ears-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.slide {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 64px;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  transform: translateY(var(--y)) rotate(var(--turn));
+}
+
+.slide span,
+.strangers span {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.slide span {
+  margin-top: 36px;
+}
+
+.strangers ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.stranger-lace {
+  aspect-ratio: 1;
+}
+
+.strangers span {
+  max-width: 280px;
+  min-height: 2.8em;
+  margin: 12px auto 0;
+  text-align: center;
+}
+
+.strangers .again {
+  display: block;
+  margin: 20px auto 0;
+}
+
+.about footer {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-top: 112px;
+}
+
+.about footer .go {
+  font-family: var(--machine);
+}
+
+.about footer a:not(.go) {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
 @media (hover: hover) {
+  .start-about:hover,
+  .about-home:hover,
+  .about footer a:not(.go):hover,
   .credits summary:hover,
   .again:hover,
   .statement a:hover {
@@ -541,6 +690,15 @@ h1:focus {
 }
 
 @media (max-width: 999px) {
+  .about-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .ears {
+    max-width: 520px;
+  }
+
   .stamp {
     right: 0;
     padding: 8px 14px 10px;
@@ -587,11 +745,95 @@ h1:focus {
   }
 
   .start h1 {
-    bottom: 24px;
+    bottom: 52px;
     left: 50%;
     white-space: nowrap;
     transform: translateX(-50%);
     font-size: 14px;
+  }
+
+  .start-about {
+    right: auto;
+    bottom: 12px;
+    left: 50%;
+    font-size: 14px;
+    transform: translateX(-50%);
+  }
+
+  .about {
+    padding: 12px 24px 56px;
+    font-size: 20px;
+  }
+
+  .about-home {
+    font-size: 14px;
+  }
+
+  .about h1 {
+    margin-bottom: 28px;
+    font-size: clamp(42px, 13.5vw, 60px);
+  }
+
+  .about section + section {
+    margin-top: 72px;
+  }
+
+  .about-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .ears-grid {
+    gap: 6px;
+  }
+
+  .note {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .slide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .slide li {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .slide img {
+    transform: rotate(var(--turn));
+  }
+
+  .slide span {
+    margin-top: 0;
+  }
+
+  .strangers ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .stranger-lace {
+    max-width: 290px;
+    margin: 0 auto;
+  }
+
+  .strangers span {
+    min-height: 0;
+  }
+
+  .about footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    margin-top: 72px;
   }
 
   /* The weave sits under the form here, so leave it room. */
