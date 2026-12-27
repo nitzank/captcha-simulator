@@ -24,4 +24,4 @@ It needs no keys, and nothing a visitor does leaves their device.
 ## Pictures
 
 - The Batman pictures in round 2 are engraved from film stills.
-- The pictures in rounds 1, 3, 4 and 5 come from Unsplash. Photographer credits still need adding before launch.
+- The pictures in rounds 1, 3, 4 and 5 are engraved from Unsplash photos. `lib/credits.ts` lists who took which one, and the certificate page credits them.

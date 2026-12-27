@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { makeCertificate } from '@/lib/certificate';
+import { CREDITS, UNSPLASH, profile } from '@/lib/credits';
 import type { Answer } from '@/lib/rounds';
 import { saveCertificate } from '@/lib/save-certificate';
 import { Lace } from './Lace';
@@ -98,6 +99,19 @@ export function CertificateScreen({ answers, onRestart }: { answers: Answer[]; o
           <br />
           <a href="https://nitzanklamer.com">See more of my work</a>
         </p>
+        <details className="credits">
+          <summary>Photo credits</summary>
+          <p>
+            Most of the pictures are engraved from photos on <a href={UNSPLASH}>Unsplash</a> by:
+          </p>
+          <ul>
+            {CREDITS.map((credit) => (
+              <li key={credit.user}>
+                <a href={profile(credit)}>{credit.name}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
     </main>
   );

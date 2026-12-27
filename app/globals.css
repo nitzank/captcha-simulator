@@ -507,7 +507,33 @@ h1:focus {
   text-underline-offset: 5px;
 }
 
+.credits {
+  margin-top: 64px;
+  font-size: 18px;
+}
+
+.credits summary {
+  width: fit-content;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.credits p {
+  margin-top: 12px;
+}
+
+.credits ul {
+  max-width: 900px;
+  margin-top: 8px;
+  columns: 200px;
+}
+
+.credits li {
+  break-inside: avoid;
+}
+
 @media (hover: hover) {
+  .credits summary:hover,
   .again:hover,
   .statement a:hover {
     color: var(--red);
@@ -739,6 +765,19 @@ h1:focus {
 
   .statement p {
     margin-top: 22px;
+  }
+
+  .credits {
+    margin-top: 48px;
+    font-size: 17px;
+  }
+
+  .credits ul {
+    columns: 140px;
+  }
+
+  .credits p {
+    margin-top: 8px;
   }
 
   .statement a {
